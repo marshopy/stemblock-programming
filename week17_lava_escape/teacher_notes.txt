@@ -1,0 +1,227 @@
+
+═══════════════════════════════════════════════════════════
+  🌋  WEEK 17 — INTERFACES
+  TEACHER NOTES  |  Level 2 Python  |  Lava Escape
+  ⚠️  For instructor use only
+═══════════════════════════════════════════════════════════
+
+
+── OVERVIEW ────────────────────────────────────────────────
+
+  Students know classes, __init__, self and methods (Week 4)
+  and inheritance + super() (Week 7).  Today:
+
+    🤝  INTERFACES       a promise: "every class like this has
+                         THESE methods"
+    🎭  POLYMORPHISM     one call (item.use()) → a different
+                         result for each object
+    🦆  DUCK TYPING      if it has the method, it works;
+                         hasattr() · AttributeError
+    🧩  ABC              from abc import ABC, abstractmethod —
+                         break the promise → TypeError (NEW)
+    🐍  PYTHON'S OWN     __len__ and __str__ — len() and print()
+                         are interfaces too
+
+  Same style as Weeks 14 and 16: Vapor Trail slides,
+  "what's the print value?" challenges, then a program we type
+  together.  This week the program is a tkinter GAME.
+
+  Deck:  week17-interfaces.pptx  (34 slides, speaker notes on
+         every slide, answer key on the last slide)
+
+  Why now?  Weeks 18-19 move to Python Arcade.  In Arcade you
+  inherit from arcade.Window and write on_draw() and
+  on_key_press() — Arcade calls them for you.  That IS an
+  interface.  Today's game uses the same method names on purpose.
+
+
+── TIMING (60 min) ─────────────────────────────────────────
+
+     2 min  —  Welcome + plan                         (slides 1-2)
+    25 min  —  Part 1: what is an interface?          (slides 3-16)
+     3 min  —  Demo the finished game + the plan      (slides 17-19)
+    25 min  —  Part 2: build the game                 (slides 20-29)
+     5 min  —  Play-test, bonus, Arcade preview, wrap (slides 30-33)
+    ──────────
+    60 min  total
+
+  SHORT ON TIME?  Skip "Python's Own Interfaces" (12) and
+  "Checking an Interface" (13), and do only 5 quick-fire cards.
+  Don't skip ABC (8), Breaking the Promise (9) or Objects
+  Changing Objects (11) — Part 2 depends on them.
+
+  If Part 2 runs long, hand out lava_escape.py for Steps 8-9 and
+  type Step 10 together — Step 10 is the payoff.
+
+
+── PART 1 ANSWERS ──────────────────────────────────────────
+
+   5  What Is an Interface?        Block!  /  Heal +5
+   6  One Call, Diff. Results      MooMoo  /  MeowMeow  /  MooMoo
+   7  Duck Typing                  Slash!  /  can't use that!  /  Beep!
+   8  Making It Official: ABC      Twang!  /  True
+   9  Breaking the Promise         Slash!  /  broken promise!  /  Twang!
+  10  Interfaces Can Share Code    Uses: Slash!  /  Magic! Zap!
+  11  Objects Changing Objects     9  /  Spikes
+  12  Python's Own Interfaces      Hero Ava  /  8
+  13  Checking an Interface        3 2
+  14  Classes in a Dictionary      3  /  Twang!  /  Sword
+
+  15  Interface or Inside?   (cards 1-5 top row, 6-10 bottom row)
+        INTERFACE:  1 Controller buttons · 3 Steering wheel ·
+                    5 TV remote · 6 Item's list of methods · 8 len( )
+        INSIDE:     2 The chip inside · 4 The car engine ·
+                    7 Sword's use( ) code · 9 How len( ) counts ·
+                    10 Lava's on_touch code
+
+  16  Will this code work?
+        Bug 1  TypeError       — Bomb never wrote use(), so Bomb()
+                                 can't be made  →  add def use(self):
+        Bug 2  AttributeError  — Slash! prints FIRST, then Rock has
+                                 no use()  →  give Rock a use()
+        Bug 3  TypeError       — use() takes 0 arguments but 1 was
+                                 given  →  def use(self):
+        Bug 4  NO ERROR, but prints <bound method Sword.use of …>
+                                 forgot the ( )  →  print(s.use())
+
+  Every answer above was checked by running review_challenges.py.
+
+
+── KEY TEACHING POINTS ─────────────────────────────────────
+
+  • The analogy that sticks: a game controller.  Every game
+    expects the same buttons; it doesn't care who made the
+    controller.  The buttons are the interface, the chip inside
+    is the implementation.
+
+  • Duck typing vs ABC.  Duck typing (slide 7) fails LATE —
+    when the missing method is finally called.  An ABC (slide 9)
+    fails EARLY — the moment you make the object.  Bug 1 vs
+    Bug 2 shows the difference side by side.
+
+  • @abstractmethod = "children MUST write this".  A normal
+    method in the ABC = "children get this for free" (Tile.draw).
+
+  • A class is a value: TYPES["B"] is the Bow class, TYPES["B"]()
+    is a new Bow object.  Same idea as Week 16's EXPECTED dict.
+
+  • The payoff line of the whole lesson is in Step 10:
+          message = tile.on_touch(player)
+    The game never asks WHICH tile it is.  Adding a Heart tile
+    (bonus) proves it: one new class, one letter in TILE_TYPES,
+    zero changes to the game code.
+
+
+── HOW TO RUN PART 2 (CODE-ALONG) ──────────────────────────
+
+  Students open  lava_escape_starter.py.  MAP, SIZE, ROWS, COLS
+  and MOVES are already written; each step has a heading.
+
+  Steps 1-6 only make classes and data, so F5 shows nothing.
+  Test in the Thonny Shell after F5 — each step slide's ▶ RUN IT
+  box says exactly what to type.  Variables like p stay in the
+  Shell between tests.
+
+  Step 7: remove the # in front of window.mainloop() at the
+  bottom.  From then on F5 opens the window, and the Shell is
+  busy until the window is closed.
+
+  Steps 8-10: each F5 shows a little more — the cave, the
+  status bar, then the full game.
+
+
+── STEP-BY-STEP: COMMON MISTAKES ──────────────────────────
+
+  STEP 1  Player
+    • _init_ with ONE underscore each side → Player(2, 3) gives
+      TypeError: Player() takes no arguments
+    • row = row instead of self.row = row → p.row is missing
+
+  STEP 2  Tile
+    • @abstractmethod not directly above def on_touch
+    • class Tile: without (ABC) → Tile() is allowed (no error)
+    • fill=self.color on its own line must still be INSIDE the
+      create_rectangle( … ) brackets
+
+  STEP 3  Floor & Lava
+    • on_tuch / ontouch typo → Floor() gives TypeError — a great
+      live demo of the interface catching a bug
+    • player.respawn without ( ) → lives drop but you don't move
+
+  STEP 4  Coin
+    • forgetting self.taken = True → infinite coins
+    • super.draw(…) instead of super().draw(…)
+
+  STEP 5  Checkpoint & Exit
+    • player.spawn = player.row, player.col works too (a tuple
+      without brackets) — fine, but show the brackets version
+
+  STEP 6  Build the map
+    • row.append(kind) without ( ) → the CLASS goes in the grid;
+      Step 8 then fails with "Tile.draw() missing 1 required
+      positional argument: 'y'"
+    • row = [] outside the outer loop → one giant row
+
+  STEP 7  The window
+    • a second window.mainloop() under Step 7 → code below it
+      never runs
+    • tk.tk() lower case → AttributeError
+
+  STEP 8  on_draw()
+    • tile.draw(canvas, r * SIZE, c * SIZE) — x and y swapped →
+      the map is drawn sideways (x comes from the COLUMN)
+    • forgetting the on_draw() call → empty black window
+
+  STEP 9  show_status()
+    • status.config(text) without text= → TclError
+    • elif/else lined up wrongly → the score line never shows
+
+  STEP 10  on_key_press()
+    • window.bind indented INSIDE the function → keys do nothing
+    • "<key>" lower case → TclError: bad event type or keysym
+    • forgetting on_draw() at the end → you move "invisibly"
+    • using < instead of <= in 0 <= row → can't reach row 0
+
+
+── DIFFERENTIATION ─────────────────────────────────────────
+
+  STUDENTS WHO NEED MORE TIME:
+    • Let them copy Steps 3-5 from lava_escape.py — the key
+      learning is Step 2 (the interface) and Step 10 (the call)
+    • Pair them up for play-testing
+
+  STUDENTS READY FOR MORE:
+    • Bonus challenges (slide 31).  The Heart tile is the best
+      first one:
+          class Heart(Tile):
+              color = "hotpink"
+
+              def on_touch(self, player):
+                  player.lives = player.lives + 1
+                  return "💖 +1 life!"
+      then add  "H": Heart  to TILE_TYPES and put an H in MAP.
+      (Tip: Heart can be used again and again — make it like Coin
+      if it should only work once.)
+    • Wall tile: give Tile  solid = False , Wall sets
+      solid = True , and on_key_press checks
+      grid[row][col].solid  BEFORE moving the player.
+    • Ask: why does Coin need __init__ but Lava doesn't?
+      (Coin remembers something different for EACH coin.)
+
+
+── HOW IT CONNECTS ────────────────────────────────────────
+
+  Week 4    classes, __init__, self       →  Player, every tile
+  Week 7    inheritance, super()          →  Tile children,
+                                             super().draw()
+  Weeks 9-13  tkinter Boba games          →  Tk, Canvas, Label
+  Week 16   try / except, isinstance(),   →  slides 7, 9, 13;
+            tuples, types as values           spawn tuple, TILE_TYPES
+  Week 18   OOP review + import a library →  pip install arcade
+  Week 19   Python Arcade game            →  arcade.Window with
+                                             on_draw / on_key_press
+
+
+═══════════════════════════════════════════════════════════
+  Good luck!  🌋
+═══════════════════════════════════════════════════════════
