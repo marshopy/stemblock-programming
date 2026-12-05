@@ -60,3 +60,17 @@ never crashes, type-checks the finished hero, and saves and loads it as text.
 - `review_challenges.py` — Every challenge from the slides, runnable to show the answers
 - `README.txt` — How to open in Thonny, the 10 steps, bonus challenges
 - `teacher_notes.txt` — Timing, answers, and common mistakes per step
+
+## Week 17 — Lava Escape (Interfaces)
+An interface is a promise: every class like this has *these* methods. Covers polymorphism,
+duck typing with `hasattr()`, abstract base classes (`ABC`, `@abstractmethod`) and Python's own
+interfaces (`__len__`, `__str__`). The class then builds Lava Escape, a tkinter grid game where
+every tile (floor, lava, coin, checkpoint, exit) is a different class that keeps the same `Tile`
+interface, so one line, `tile.on_touch(player)`, runs them all. Sets up Python Arcade in Weeks 18–19.
+
+**Files:**
+- `lava_escape_starter.py` — Student file (map and step headings; type along with the slides)
+- `lava_escape.py` — Complete game
+- `review_challenges.py` — Every challenge from the slides, runnable to show the answers
+- `README.txt` — How to open in Thonny, the 10 steps, bonus challenges
+- `teacher_notes.txt` — Timing, answers, and common mistakes per step
