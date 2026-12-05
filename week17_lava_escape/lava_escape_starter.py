@@ -56,7 +56,7 @@ MOVES = {"Up": (-1, 0), "Down": (1, 0),
 
 
 # ── Step 6: Build the map ─────────────────────────────────
-#    TILE_TYPES (a dict of classes)  ·  grid  ·  player
+#    TILE_TYPES (a dict of classes)  ·  grid  ·  hero
 
 
 
@@ -76,7 +76,7 @@ MOVES = {"Up": (-1, 0), "Down": (1, 0),
 
 
 # ── Step 10: on_key_press() ───────────────────────────────
-#    move  ·  tile.on_touch(player)  ·  window.bind
+#    move  ·  tile.on_touch(hero)  ·  window.bind
 
 
 

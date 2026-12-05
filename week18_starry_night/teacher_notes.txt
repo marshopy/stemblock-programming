@@ -1,0 +1,186 @@
+
+═══════════════════════════════════════════════════════════
+  🌌  WEEK 18 — OOP REVIEW & IMPORTS
+  TEACHER NOTES  |  Level 2 Python  |  Starry Night
+  ⚠️  For instructor use only
+═══════════════════════════════════════════════════════════
+
+
+── OVERVIEW ────────────────────────────────────────────────
+
+  Part 1 is a full OOP review (Weeks 4, 7 and 17 in one place),
+  then a first look at libraries:
+
+    🔁  OOP REVIEW      classes & objects · methods · shared vs
+                        own data · inheritance & super() ·
+                        overriding · objects inside objects
+    📦  IMPORTS         import x · from x import y · import x as z
+                        · a library's class (Counter) · inheriting
+                        from a library class · ModuleNotFoundError
+
+  Part 2 installs Python Arcade and builds Starry Night: a window
+  that is a child of arcade.Window, 100 Star objects, and a UFO
+  that flies with the arrow keys.
+
+  Deck:  week18-oop-review-and-imports.pptx  (34 slides, speaker
+         notes on every slide, answer key on the last slide)
+
+  Weeks 18–19 go together: this week = OOP review + importing
+  Arcade, next week = a full Arcade game (Treasure Drop).
+
+
+── BEFORE CLASS (important!) ──────────────────────────────
+
+  • Install Arcade on every computer, or check the network lets
+    students install it: Tools → Manage packages → arcade →
+    Install.  It also installs pyglet, pillow and a few others,
+    so it can take a minute or two.
+  • Arcade 3 needs Python 3.10+.  Thonny 4.x comes with Python
+    3.10.  Thonny 3.x (Python 3.7) is too old — update it.
+  • Plan B: Tools → Open system shell…  →  pip install arcade
+
+
+── TIMING (60 min) ─────────────────────────────────────────
+
+     2 min  —  Welcome + plan                         (slides 1-2)
+    25 min  —  Part 1: OOP review + imports           (slides 3-16)
+     3 min  —  Demo the finished program + the plan   (slides 17-19)
+    25 min  —  Part 2: install + build                (slides 20-29)
+     5 min  —  Try it out, bonus, Week 19 preview     (slides 30-33)
+    ──────────
+    60 min  total
+
+  SHORT ON TIME?  Skip slide 7 (shared vs own data) and slide 12
+  (Counter).  Don't skip slide 13 (inheriting from a library) or
+  slide 14 (import errors) — Part 2 depends on them.
+
+  If installing takes long, start Step 1 during the Part 1
+  challenges.
+
+
+── PART 1 ANSWERS ──────────────────────────────────────────
+
+   5  Classes and Objects          Ace 5  /  Bea 1
+   6  Methods Change the Object    20  /  True
+   7  Shared Data and Own Data     10 50  /  10
+   8  Inheritance and super()      2  /  15
+   9  Overriding Methods           Hoo  /  ...  /  Meow
+  10  Objects Inside Objects       3  /  Bo
+  11  Three Ways to Import         6.0  /  7 2
+  12  Using a Library's Class      3 2  /  a
+  13  Inheriting From a Library    6  /  3 True
+  14  When an Import Fails         random: ready  /  missing a module!
+
+  15  Comes With Python, or Install It?
+        COMES WITH PYTHON:  random · math · tkinter · collections
+                            · abc · json · time
+        INSTALL IT:         arcade · pygame · numpy
+
+  16  Will this code work?
+        Bug 1  AttributeError — name = name never saves it on the
+               object  →  self.name = name
+        Bug 2  AttributeError — Mage's own __init__ means Hero's
+               never ran  →  super().__init__(name)
+        Bug 3  NameError — sqrt is not defined  →  math.sqrt(16)
+        Bug 4  NO ERROR, but prints 6 — pi = 3 replaced the real pi
+
+  Every answer above was checked by running review_challenges.py.
+
+
+── KEY TEACHING POINTS ─────────────────────────────────────
+
+  • A library is code someone else wrote and shared.  Some come
+    with Python (the "standard library"), others are installed
+    with pip (Thonny's Manage packages uses pip).
+
+  • import math → math.sqrt( ).   from math import pi → pi.
+    import random as r → r.randint( ).
+
+  • Libraries contain CLASSES.  We make objects from them
+    (Counter("banana")) and we can make CHILD classes of them
+    (class StarryNight(arcade.Window)).  That's the bridge to
+    Arcade.
+
+  • Arcade's coordinates: (0, 0) is the BOTTOM-left, y goes UP.
+    (tkinter in Weeks 9–17 was the other way round.)
+
+  • Arcade calls our methods: on_draw (draw), on_update (about 60
+    times a second), on_key_press / on_key_release.  That's the
+    Week 17 interface idea in a real library.
+
+
+── HOW TO RUN PART 2 (CODE-ALONG) ──────────────────────────
+
+  Students open  starry_night_starter.py.  It has the imports,
+  WIDTH, HEIGHT and a heading for every step.  The two lines at
+  the bottom (window = StarryNight() and arcade.run()) have a #
+  in front — students remove it in Step 2.
+
+  Every step after Step 2 ADDS code inside a class.  The orange
+  ➕ comment on each code box says exactly where.
+
+  From Step 2, F5 opens a window.  Students must CLOSE the window
+  before pressing F5 again.  Steps 4 and 7 have Shell tests —
+  close the window first, then type in the Shell.
+
+  The empty starter shows "Unused import" in Thonny's Assistant
+  until the steps are typed — that's expected.  The finished
+  program passes Thonny's Assistant (Pylint + MyPy) with no
+  warnings.
+
+
+── STEP-BY-STEP: COMMON MISTAKES ──────────────────────────
+
+  STEP 1  Install
+    • ModuleNotFoundError: No module named 'arcade' → not
+      installed yet (or installed for a different Python)
+  STEP 2  Window
+    • arcade.window (lower case w) → AttributeError: module
+      'arcade' has no attribute 'window'
+    • forgetting super().__init__(…) → RuntimeError: No window is
+      active
+    • forgetting to remove the # from the last two lines →
+      nothing happens at all
+  STEP 3  Moon and grass
+    • on_draw indented at the same level as the class → it's not
+      inside the class, so Arcade never calls it
+  STEP 5  Lots of stars
+    • self.stars.append(Star) without ( ) → crash in on_draw
+    • for _ in range(100): — the _ is a real name for a counter
+      we don't need.  With i, Thonny warns "Unused variable 'i'".
+  STEP 6  Falling stars
+    • def on_update(self): without delta_time → TypeError, because
+      Arcade always passes delta_time
+  STEP 9  Arrow keys
+    • def on_key_press(self, key): without modifiers → TypeError
+      as soon as a key is pressed
+  STEP 10  Fly the UFO
+    • forgetting self.ufo.update() in on_update → keys set the
+      speed, but the UFO never moves
+
+
+── DIFFERENTIATION ─────────────────────────────────────────
+
+  STUDENTS WHO NEED MORE TIME:
+    • Copy Steps 7–8 from starry_night.py; focus on Steps 2, 5
+      and 9
+  STUDENTS READY FOR MORE:
+    • Bonus challenges (slide 31).  Up and down: add change_y,
+      the UP / DOWN keys, and self.y = self.y + self.change_y.
+    • Random star colors: self.color = random.choice([...]) in
+      Star.__init__, then use self.color in draw().
+
+
+── HOW IT CONNECTS ────────────────────────────────────────
+
+  Week 4    classes, __init__, self        →  slides 5-7, Star, UFO
+  Week 7    inheritance, super()           →  slides 8-9, Step 2
+  Week 16   try / except                   →  slide 14
+  Week 17   interfaces (Arcade calls us)   →  on_draw, on_update
+  Week 19   Treasure Drop                  →  sprites, collisions,
+                                              score and lives
+
+
+═══════════════════════════════════════════════════════════
+  Good luck!  🌌
+═══════════════════════════════════════════════════════════

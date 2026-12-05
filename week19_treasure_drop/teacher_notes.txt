@@ -1,0 +1,186 @@
+
+═══════════════════════════════════════════════════════════
+  💰  WEEK 19 — MAKING A REAL GAME WITH PYTHON ARCADE
+  TEACHER NOTES  |  Level 2 Python  |  Treasure Drop
+  ⚠️  For instructor use only
+═══════════════════════════════════════════════════════════
+
+
+── OVERVIEW ────────────────────────────────────────────────
+
+  Week 18 installed Arcade and drew shapes.  This week we use
+  Arcade's Sprite class to make a real game:
+
+    🖼️  SPRITES        arcade.Sprite · ":resources:" pictures ·
+                       scale · center_x / center_y · change_x
+    📋  SPRITELISTS    append · draw all at once · remove
+    ⏱️  on_update      about 60 times a second
+    ⌨️  KEYS           press sets the speed, release sets it to 0
+    💥  COLLISIONS     check_for_collision_with_list
+    🤝  INTERFACE      FallingThing(arcade.Sprite, ABC) with an
+                       abstract on_catch(game)  (Week 17 again)
+    🔤  TEXT           arcade.Text objects for the score
+
+  Deck:  week19-arcade-treasure-drop.pptx  (34 slides, speaker
+         notes on every slide, answer key on the last slide)
+
+
+── TIMING (60 min) ─────────────────────────────────────────
+
+     2 min  —  Welcome + plan                         (slides 1-2)
+    22 min  —  Part 1: the Arcade toolkit             (slides 3-16)
+     3 min  —  Demo the finished game + the plan      (slides 17-19)
+    28 min  —  Part 2: build the game                 (slides 20-29)
+     5 min  —  Play-test, bonus, keep exploring       (slides 30-33)
+    ──────────
+    60 min  total
+
+  SHORT ON TIME?  Skip slide 9 (60 times a second) and slide 14
+  (Text) in Part 1 — Steps 5 and 10 explain them again.  In Part
+  2, hand out treasure_drop.py for Steps 6–7 and type Steps 8–10
+  together: Step 9 is the payoff.
+
+
+── PART 1 ANSWERS ──────────────────────────────────────────
+
+   5  Arcade's x and y             550  /  True
+   6  Sprites: Pictures That Move  150  /  32.0
+   7  Moving With change_x         420.0  /  True
+   8  Sprite Lists                 2  /  20
+   9  on_update: 60 Times a Second 420  /  180 pixels a second
+  10  Key Press and Key Release    470
+  11  Did They Touch?              2
+  12  Your Own Sprite Class        11  /  128
+  13  Falling Things Keep a Promise  10 2
+  14  Words on the Screen          Score: 3  /  20 560
+
+  Why 150 but 32.0?  Arcade keeps the position we give it (150),
+  but works the width out as a decimal (128 × 0.25 = 32.0).
+  After update(), positions become decimals too (420.0).
+
+  15  Which Method Runs?  (cards 1-5 top row, 6-10 bottom row)
+        on_draw          1 Draw the robot and coins · 7 Show the score
+        on_update        2 Make the coins fall · 6 Check for collisions
+        on_key_press     3 A key goes down · 8 Start moving left
+                         · 10 Play again with SPACE
+        on_key_release   4 A key comes back up · 9 Stop moving
+        __init__         5 The window is made
+
+  16  Will this code work?
+        Bug 1  FileNotFoundError — typo in the picture name
+               (coinGld)  →  coinGold.png
+        Bug 2  TypeError the first time a key is pressed —
+               modifiers is missing  →  (self, key, modifiers)
+        Bug 3  TypeError — Coin without ( ) is the class
+               →  coins.append(Coin())
+        Bug 4  NO ERROR, but moving sprites smear or flicker —
+               no self.clear()  →  start on_draw with self.clear()
+
+  Every answer above was checked by running the code.
+
+
+── KEY TEACHING POINTS ─────────────────────────────────────
+
+  • A Sprite is an object with a picture, a position and a
+    speed.  Arcade comes with free pictures in ":resources:".
+
+  • Collisions use the SHAPE of the picture (its hit box), not
+    the whole square — so see-through corners don't count.
+
+  • on_draw is for drawing only.  Moving and checking go in
+    on_update.
+
+  • The payoff line is in Step 9:   thing.on_catch(self)
+    The game never asks "is this a coin or a bomb?".  Adding a
+    Heart (bonus) needs one new class and one append — nothing
+    else changes.  Same idea as tile.on_touch(hero) in Week 17.
+
+  • Type hints: self.grass: arcade.SpriteList = … and
+    self.things: arcade.SpriteList = …  The part after the colon
+    is a type hint (Week 16).  Python ignores it when the game
+    runs; it tells Thonny's checker what the empty list will hold.
+
+  • for _ in range(6): — _ is a name for a counter we don't need.
+
+
+── HOW TO RUN PART 2 (CODE-ALONG) ──────────────────────────
+
+  Students open  treasure_drop_starter.py.  It has the imports,
+  WIDTH, HEIGHT, SPEED, GROUND and all the picture names, plus a
+  heading for every step.  The last two lines (window = … and
+  arcade.run()) have a # in front — students remove it in Step 1.
+
+  Each step ADDS code; the orange ➕ comment says where.
+
+  Close the game window before pressing F5 again.  Steps 6–7 have
+  Shell tests — close the window first.  After Step 9, the
+  variable window still exists in the Shell after closing, so
+  window.score shows the score.
+
+  The empty starter shows "Unused import" in Thonny's Assistant
+  until the steps are typed — that's expected.  The finished game
+  passes Thonny's Assistant (Pylint + MyPy) with no warnings.
+
+
+── STEP-BY-STEP: COMMON MISTAKES ──────────────────────────
+
+  STEP 2  The grass
+    • self.setup() typed inside setup() instead of __init__ →
+      the program never stops calling itself (RecursionError)
+    • grass not visible → forgot self.grass.draw() in on_draw
+  STEP 3  The robot
+    • robot half under the grass → self.center_y = GROUND instead
+      of self.bottom = GROUND
+  STEP 4  Arrow keys
+    • def on_key_press(self, key): → TypeError on the first key
+  STEP 5  Move
+    • def on_update(self): without delta_time → TypeError
+      (Arcade always passes delta_time)
+  STEP 6  FallingThing
+    • @abstractmethod not directly above def on_catch
+    • class FallingThing(arcade.Sprite, ABC) — both parents needed
+  STEP 7  Coin, Gem and Bomb
+    • image = "COIN" with quotes → FileNotFoundError.  It's the
+      name COIN (a variable from the top of the file), no quotes
+  STEP 8  Let it rain
+    • "Nothing falls!" → wait: things start ABOVE the window, some
+      take a few seconds to appear
+    • self.things.append(Coin) without ( ) → TypeError
+  STEP 9  Catch!
+    • a bomb takes several lives → thing.reset() missing, so the
+      bomb keeps touching the robot every frame
+  STEP 10  Score and game over
+    • the GAME OVER check at the end of on_update instead of the
+      start → things keep falling after game over
+    • score_text made in setup() works too, just slower
+
+
+── DIFFERENTIATION ─────────────────────────────────────────
+
+  STUDENTS WHO NEED MORE TIME:
+    • Copy Steps 6–7 from treasure_drop.py; focus on Steps 8–9
+  STUDENTS READY FOR MORE (slide 31):
+    • Zombie: ROBOT = ":resources:images/animated_characters/
+      zombie/zombie_idle.png"
+    • Heart: class Heart(FallingThing): image =
+      ":resources:images/items/star.png" (no heart picture — a
+      star works) and on_catch adds 1 to game.lives.  Then
+      self.things.append(Heart()) in setup().
+    • Faster: self.speed = random.randint(2, 5) + bonus, where
+      the bonus grows with the score
+    • High score: self.high_score = 0 in __init__ (NOT setup)
+    • Sound: arcade.load_sound(":resources:sounds/coin1.wav") in
+      __init__, arcade.play_sound(game.coin_sound) in on_catch
+
+
+── HOW IT CONNECTS ────────────────────────────────────────
+
+  Week 16   type hints, tuples           →  SpriteList hints
+  Week 17   interfaces, ABC              →  FallingThing.on_catch
+  Week 18   classes, super(), import,    →  Player(arcade.Sprite),
+            arcade.Window, on_draw          TreasureDrop(arcade.Window)
+
+
+═══════════════════════════════════════════════════════════
+  Good luck!  💰
+═══════════════════════════════════════════════════════════

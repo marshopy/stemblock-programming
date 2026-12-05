@@ -106,10 +106,27 @@
     is a new Bow object.  Same idea as Week 16's EXPECTED dict.
 
   • The payoff line of the whole lesson is in Step 10:
-          message = tile.on_touch(player)
+          message = tile.on_touch(hero)
     The game never asks WHICH tile it is.  Adding a Heart tile
     (bonus) proves it: one new class, one letter in TILE_TYPES,
     zero changes to the game code.
+
+
+── NAMES IN THE GAME (and Thonny's Assistant) ─────────────
+
+  The player object is called  hero  and the Canvas is called
+  board.  The tile methods use the parameter names  player  and
+  canvas  — that's whatever object gets passed in.  Using
+  different names keeps Thonny's Assistant free of "Redefining
+  name … from outer scope" warnings.
+
+  TILE_TYPES: dict = { … }  — the ": dict" is a type hint
+  (Week 16).  Python ignores it when running; it stops Thonny's
+  MyPy check from wrongly warning "Cannot instantiate abstract
+  class Tile".
+
+  The finished game passes Thonny's Assistant (Pylint + MyPy)
+  with no warnings.
 
 
 ── HOW TO RUN PART 2 (CODE-ALONG) ──────────────────────────
@@ -157,10 +174,10 @@
       without brackets) — fine, but show the brackets version
 
   STEP 6  Build the map
-    • row.append(kind) without ( ) → the CLASS goes in the grid;
+    • tiles.append(kind) without ( ) → the CLASS goes in the grid;
       Step 8 then fails with "Tile.draw() missing 1 required
       positional argument: 'y'"
-    • row = [] outside the outer loop → one giant row
+    • tiles = [] outside the outer loop → one giant row
 
   STEP 7  The window
     • a second window.mainloop() under Step 7 → code below it
@@ -168,7 +185,7 @@
     • tk.tk() lower case → AttributeError
 
   STEP 8  on_draw()
-    • tile.draw(canvas, r * SIZE, c * SIZE) — x and y swapped →
+    • tile.draw(board, r * SIZE, c * SIZE) — x and y swapped →
       the map is drawn sideways (x comes from the COLUMN)
     • forgetting the on_draw() call → empty black window
 

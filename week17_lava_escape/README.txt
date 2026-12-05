@@ -25,7 +25,7 @@
 
   Every tile is a different class, but they ALL keep the same
   Tile interface:  color · draw() · on_touch(player).
-  The game only ever calls  tile.on_touch(player).
+  The game only ever calls  tile.on_touch(hero).
 
 
 ── FILES IN THIS FOLDER ───────────────────────────────────
@@ -74,7 +74,7 @@
   Step 7   The window          WINDOW        Tk · Canvas · Label
   Step 8   on_draw()           USE           tile.draw() for every tile
   Step 9   show_status()       USE           f-strings · win / lose
-  Step 10  on_key_press()      USE           tile.on_touch(player)
+  Step 10  on_key_press()      USE           tile.on_touch(hero)
 
 
 ── PLAY-TEST IT ───────────────────────────────────────────

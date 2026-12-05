@@ -7,7 +7,7 @@
 #
 #  The big idea: every tile is a different class, but they ALL
 #  follow the same Tile interface:  .color  .draw()  .on_touch()
-#  The game only ever calls  tile.on_touch(player)  — it never
+#  The game only ever calls  tile.on_touch(hero)  — it never
 #  needs to know WHICH kind of tile it is.
 # ═══════════════════════════════════════════════════════════
 
@@ -113,55 +113,55 @@ class Exit(Tile):
 
 
 # ── Step 6: Build the map ─────────────────────────────────
-TILE_TYPES = {".": Floor, "L": Lava, "C": Coin,
-              "K": Checkpoint, "E": Exit}
+TILE_TYPES: dict = {".": Floor, "L": Lava, "C": Coin,
+                    "K": Checkpoint, "E": Exit}
 
 grid = []
 for line in MAP:
-    row = []
+    tiles = []
     for letter in line:
         kind = TILE_TYPES[letter]
-        row.append(kind())
-    grid.append(row)
+        tiles.append(kind())
+    grid.append(tiles)
 
-player = Player(0, 0)
+hero = Player(0, 0)
 
 
 # ── Step 7: The window ────────────────────────────────────
 window = tk.Tk()
 window.title("Lava Escape")
-canvas = tk.Canvas(window, width=COLS * SIZE,
-                   height=ROWS * SIZE, bg="black")
-canvas.pack()
+board = tk.Canvas(window, width=COLS * SIZE,
+                  height=ROWS * SIZE, bg="black")
+board.pack()
 status = tk.Label(window, font=("Arial", 16))
 status.pack(pady=8)
 
 
 # ── Step 8: on_draw() ─────────────────────────────────────
 def on_draw():
-    canvas.delete("all")
+    board.delete("all")
     for r in range(ROWS):
         for c in range(COLS):
             tile = grid[r][c]
-            tile.draw(canvas, c * SIZE, r * SIZE)
+            tile.draw(board, c * SIZE, r * SIZE)
 
-    x = player.col * SIZE
-    y = player.row * SIZE
-    canvas.create_oval(x+10, y+10, x+40, y+40,
-                       fill="deepskyblue", width=3)
+    x = hero.col * SIZE
+    y = hero.row * SIZE
+    board.create_oval(x+10, y+10, x+40, y+40,
+                      fill="deepskyblue", width=3)
 
 on_draw()
 
 
 # ── Step 9: show_status() ─────────────────────────────────
 def show_status(message):
-    if player.escaped:
-        text = f"🏆 YOU ESCAPED!  Coins: {player.coins}"
-    elif player.lives == 0:
+    if hero.escaped:
+        text = f"🏆 YOU ESCAPED!  Coins: {hero.coins}"
+    elif hero.lives == 0:
         text = "💀 GAME OVER"
     else:
-        hearts = "❤️" * player.lives
-        text = f"🪙 {player.coins}   {hearts}   {message}"
+        hearts = "❤️" * hero.lives
+        text = f"🪙 {hero.coins}   {hearts}   {message}"
     status.config(text=text)
 
 show_status("Use the arrow keys!")
@@ -169,17 +169,17 @@ show_status("Use the arrow keys!")
 
 # ── Step 10: on_key_press() ───────────────────────────────
 def on_key_press(event):
-    game_over = player.escaped or player.lives == 0
+    game_over = hero.escaped or hero.lives == 0
     if game_over or event.keysym not in MOVES:
         return
     dr, dc = MOVES[event.keysym]
-    row = player.row + dr
-    col = player.col + dc
+    row = hero.row + dr
+    col = hero.col + dc
     if 0 <= row < ROWS and 0 <= col < COLS:
-        player.row = row
-        player.col = col
+        hero.row = row
+        hero.col = col
         tile = grid[row][col]
-        message = tile.on_touch(player)
+        message = tile.on_touch(hero)
         show_status(message)
         on_draw()
 
