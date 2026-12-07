@@ -1,10 +1,10 @@
 # ═══════════════════════════════════════════════════════════
-#  💰  TREASURE DROP  —  Week 19  |  Level 2 Python
+#  TREASURE DROP  —  Week 19  |  Level 2 Python
 #  A real 2D game with Python Arcade   ·   STUDENT FILE
 #
 #  Type the code for each step from the slides.
-#  The orange comment at the top of each code box (➕ ...)
-#  tells you WHERE to type it.
+#  The orange "Add this ..." comment at the top of each
+#  code box tells you WHERE to type it.
 #
 #  (Thonny may say "Unused import" until you type the steps. That's OK!)
 # ═══════════════════════════════════════════════════════════

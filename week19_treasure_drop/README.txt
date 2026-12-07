@@ -1,5 +1,5 @@
 ═══════════════════════════════════════════════════════════
-  💰  TREASURE DROP  —  README
+  TREASURE DROP  —  README
   Week 19  |  Level 2 Python  |  Making a Real Game (Arcade)
 ═══════════════════════════════════════════════════════════
 
@@ -55,7 +55,7 @@
 
   1. Open treasure_drop_starter.py.
   2. Type the code for each step from the slides.  The orange
-     comment at the top of each code box (➕ ...) says WHERE.
+     "Add this ..." comment at the top of each code box says WHERE.
   3. Press F5 to play.  CLOSE the game window before you press
      F5 again.
 
@@ -77,22 +77,22 @@
 
 ── PLAY-TEST IT ───────────────────────────────────────────
 
-  ✅ Walk into the left wall. The robot stops at the edge.
-  ✅ Catch a coin. Your score goes up by 1.
-  ✅ Catch the blue gem. That's 5 points!
-  ✅ Touch a bomb. You lose a life.
-  ✅ Lose all 3 lives. You see GAME OVER.
-  ✅ Press SPACE. A brand-new game starts!
+  - Walk into the left wall. The robot stops at the edge.
+  - Catch a coin. Your score goes up by 1.
+  - Catch the blue gem. That's 5 points!
+  - Touch a bomb. You lose a life.
+  - Lose all 3 lives. You see GAME OVER.
+  - Press SPACE. A brand-new game starts!
 
 
 ── BONUS CHALLENGES ────────────────────────────────────────
 
-  ⭐    Make it harder: add more bombs, or a second gem.
-  ⭐    Swap the robot for the zombie picture.
-  ⭐⭐   Add a Heart that gives an extra life. Just ONE new class!
-  ⭐⭐   Make things fall faster as your score goes up.
-  ⭐⭐⭐  Keep a high score that stays when you press SPACE.
-  ⭐⭐⭐  Play a sound when you catch a coin.
+    Make it harder: add more bombs, or a second gem.
+    Swap the robot for the zombie picture.
+  Add a Heart that gives an extra life. Just ONE new class!
+  Make things fall faster as your score goes up.
+  Keep a high score that stays when you press SPACE.
+  Play a sound when you catch a coin.
 
 
 ── KEEP EXPLORING ─────────────────────────────────────────
@@ -103,5 +103,5 @@
 
 
 ═══════════════════════════════════════════════════════════
-  Have fun — and watch out for bombs!  💣
+  Have fun — and watch out for bombs!
 ═══════════════════════════════════════════════════════════

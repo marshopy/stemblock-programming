@@ -1,5 +1,5 @@
 ═══════════════════════════════════════════════════════════
-  🌋  LAVA ESCAPE  —  README
+  LAVA ESCAPE  —  README
   Week 17  |  Level 2 Python  |  Interfaces
 ═══════════════════════════════════════════════════════════
 
@@ -9,11 +9,11 @@
   Students know classes, self, methods (Week 4) and
   inheritance + super() (Week 7).  Week 17 levels up OOP:
 
-    🤝  Interfaces       a promise: these methods MUST exist
-    🎭  Polymorphism     same call → a different result
-    🧩  Abstract classes ABC · @abstractmethod
-    🦆  Duck typing      hasattr() · AttributeError
-    🐍  Python's own     __len__ · __str__
+    Interfaces       a promise: these methods MUST exist
+    Polymorphism     same call → a different result
+    Abstract classes ABC · @abstractmethod
+    Duck typing      hasattr() · AttributeError
+    Python's own     __len__ · __str__
 
     Part 1  —  One challenge per idea, then Interface or Inside?
                and Will this code work?
@@ -79,25 +79,25 @@
 
 ── PLAY-TEST IT ───────────────────────────────────────────
 
-  ✅ Try to walk off the edge. You can't!
-  ✅ Step on lava. You lose a ❤️ and go back to your checkpoint.
-  ✅ Walk over a coin twice. It only counts once.
-  ✅ Touch a checkpoint, then lava. You come back THERE!
-  ✅ Lose all 3 lives. You see 💀 GAME OVER.
-  ✅ Reach the purple exit. 🏆 YOU ESCAPED!
+  - Try to walk off the edge. You can't!
+  - Step on lava. You lose a life and go back to your checkpoint.
+  - Walk over a coin twice. It only counts once.
+  - Touch a checkpoint, then lava. You come back THERE!
+  - Lose all 3 lives. You see GAME OVER.
+  - Reach the purple exit. YOU ESCAPED!
 
 
 ── BONUS CHALLENGES ────────────────────────────────────────
 
-  ⭐    Add a Heart tile that gives you an extra life.
+    Add a Heart tile that gives you an extra life.
         It's just ONE new class!
-  ⭐    Design your own MAP with more coins, more lava and a
+    Design your own MAP with more coins, more lava and a
         longer path.
-  ⭐⭐   Keep the exit locked until you have ALL the coins.
-  ⭐⭐   Add a Teleport tile that jumps you to another spot.
-  ⭐⭐⭐  Add a Wall tile you can't walk through.
+  Keep the exit locked until you have ALL the coins.
+  Add a Teleport tile that jumps you to another spot.
+  Add a Wall tile you can't walk through.
         (Hint: solid = True)
-  ⭐⭐⭐  Make a Level 2: when you escape, load a brand-new MAP.
+  Make a Level 2: when you escape, load a brand-new MAP.
 
 
 ── COMING UP ──────────────────────────────────────────────
@@ -108,5 +108,5 @@
 
 
 ═══════════════════════════════════════════════════════════
-  Have fun — and don't step in the lava!  🌋
+  Have fun — and don't step in the lava!
 ═══════════════════════════════════════════════════════════

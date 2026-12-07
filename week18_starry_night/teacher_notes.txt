@@ -1,8 +1,8 @@
 
 ═══════════════════════════════════════════════════════════
-  🌌  WEEK 18 — OOP REVIEW & IMPORTS
+  WEEK 18 — OOP REVIEW & IMPORTS
   TEACHER NOTES  |  Level 2 Python  |  Starry Night
-  ⚠️  For instructor use only
+  For instructor use only
 ═══════════════════════════════════════════════════════════
 
 
@@ -11,10 +11,10 @@
   Part 1 is a full OOP review (Weeks 4, 7 and 17 in one place),
   then a first look at libraries:
 
-    🔁  OOP REVIEW      classes & objects · methods · shared vs
+    OOP REVIEW      classes & objects · methods · shared vs
                         own data · inheritance & super() ·
                         overriding · objects inside objects
-    📦  IMPORTS         import x · from x import y · import x as z
+    IMPORTS         import x · from x import y · import x as z
                         · a library's class (Counter) · inheriting
                         from a library class · ModuleNotFoundError
 
@@ -117,7 +117,7 @@
   in front — students remove it in Step 2.
 
   Every step after Step 2 ADDS code inside a class.  The orange
-  ➕ comment on each code box says exactly where.
+  "Add this …" comment on each code box says exactly where.
 
   From Step 2, F5 opens a window.  Students must CLOSE the window
   before pressing F5 again.  Steps 4 and 7 have Shell tests —
@@ -182,5 +182,5 @@
 
 
 ═══════════════════════════════════════════════════════════
-  Good luck!  🌌
+  Good luck!
 ═══════════════════════════════════════════════════════════

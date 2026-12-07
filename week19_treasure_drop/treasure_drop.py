@@ -1,5 +1,5 @@
 # ═══════════════════════════════════════════════════════════
-#  💰  TREASURE DROP  —  Week 19  |  Level 2 Python
+#  TREASURE DROP  —  Week 19  |  Level 2 Python
 #  A real 2D game with Python Arcade   ·   COMPLETE VERSION
 #
 #  Move the robot with the LEFT and RIGHT arrow keys.

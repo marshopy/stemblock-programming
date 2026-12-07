@@ -1,5 +1,5 @@
 ═══════════════════════════════════════════════════════════
-  🌌  STARRY NIGHT  —  README
+  STARRY NIGHT  —  README
   Week 18  |  Level 2 Python  |  OOP Review & Imports
 ═══════════════════════════════════════════════════════════
 
@@ -59,7 +59,7 @@
 
   1. Open starry_night_starter.py.
   2. Type the code for each step from the slides.  The orange
-     comment at the top of each code box (➕ ...) says WHERE.
+     "Add this ..." comment at the top of each code box says WHERE.
   3. From Step 2, pressing F5 opens the window.  CLOSE the
      window before you press F5 again.  The Shell only works
      again after the window is closed.
@@ -81,22 +81,22 @@
 
 ── TRY IT OUT ─────────────────────────────────────────────
 
-  ✅ Hold the left arrow. The UFO stops at the edge.
-  ✅ Tap the right arrow. The UFO moves a little bit.
-  ✅ A star that falls off the bottom comes back at the top.
-  ✅ Big stars fall faster than small ones.
-  ✅ Change 100 to 300 in Step 5. Wow!
-  ✅ Change the moon to arcade.color.ORANGE.
+  - Hold the left arrow. The UFO stops at the edge.
+  - Tap the right arrow. The UFO moves a little bit.
+  - A star that falls off the bottom comes back at the top.
+  - Big stars fall faster than small ones.
+  - Change 100 to 300 in Step 5. Wow!
+  - Change the moon to arcade.color.ORANGE.
 
 
 ── BONUS CHALLENGES ────────────────────────────────────────
 
-  ⭐    Make the sky busier with 300 stars.
-  ⭐    Give the moon a new color, or add a second moon.
-  ⭐⭐   Let the UFO fly up and down too (use change_y).
-  ⭐⭐   Make some stars yellow: pick a random color in Star.
-  ⭐⭐⭐  Add a Cloud class that floats slowly across the sky.
-  ⭐⭐⭐  Press SPACE to beam: draw a triangle under the UFO.
+    Make the sky busier with 300 stars.
+    Give the moon a new color, or add a second moon.
+  Let the UFO fly up and down too (use change_y).
+  Make some stars yellow: pick a random color in Star.
+  Add a Cloud class that floats slowly across the sky.
+  Press SPACE to beam: draw a triangle under the UFO.
 
 
 ── COMING UP ──────────────────────────────────────────────
@@ -106,5 +106,5 @@
 
 
 ═══════════════════════════════════════════════════════════
-  Have fun — and fly safe!  🛸
+  Have fun — and fly safe!
 ═══════════════════════════════════════════════════════════

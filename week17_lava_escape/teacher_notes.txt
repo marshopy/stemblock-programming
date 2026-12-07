@@ -1,8 +1,8 @@
 
 ═══════════════════════════════════════════════════════════
-  🌋  WEEK 17 — INTERFACES
+  WEEK 17 — INTERFACES
   TEACHER NOTES  |  Level 2 Python  |  Lava Escape
-  ⚠️  For instructor use only
+  For instructor use only
 ═══════════════════════════════════════════════════════════
 
 
@@ -11,15 +11,15 @@
   Students know classes, __init__, self and methods (Week 4)
   and inheritance + super() (Week 7).  Today:
 
-    🤝  INTERFACES       a promise: "every class like this has
+    INTERFACES       a promise: "every class like this has
                          THESE methods"
-    🎭  POLYMORPHISM     one call (item.use()) → a different
+    POLYMORPHISM     one call (item.use()) → a different
                          result for each object
-    🦆  DUCK TYPING      if it has the method, it works;
+    DUCK TYPING      if it has the method, it works;
                          hasattr() · AttributeError
-    🧩  ABC              from abc import ABC, abstractmethod —
+    ABC              from abc import ABC, abstractmethod —
                          break the promise → TypeError (NEW)
-    🐍  PYTHON'S OWN     __len__ and __str__ — len() and print()
+    PYTHON'S OWN     __len__ and __str__ — len() and print()
                          are interfaces too
 
   Same style as Weeks 14 and 16: Vapor Trail slides,
@@ -215,7 +215,7 @@
 
               def on_touch(self, player):
                   player.lives = player.lives + 1
-                  return "💖 +1 life!"
+                  return "+1 life!"
       then add  "H": Heart  to TILE_TYPES and put an H in MAP.
       (Tip: Heart can be used again and again — make it like Coin
       if it should only work once.)
@@ -240,5 +240,5 @@
 
 
 ═══════════════════════════════════════════════════════════
-  Good luck!  🌋
+  Good luck!
 ═══════════════════════════════════════════════════════════

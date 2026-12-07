@@ -1,5 +1,5 @@
 # ═══════════════════════════════════════════════════════════
-#  🌌  STARRY NIGHT  —  Week 18  |  Level 2 Python
+#  STARRY NIGHT  —  Week 18  |  Level 2 Python
 #  OOP Review & Importing a Library   ·   COMPLETE VERSION
 #
 #  Our first program with Python Arcade, a library we install.

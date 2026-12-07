@@ -1,5 +1,5 @@
 # ═══════════════════════════════════════════════════════════
-#  🌋  LAVA ESCAPE  —  Week 17  |  Level 2 Python  |  Interfaces
+#  LAVA ESCAPE  —  Week 17  |  Level 2 Python  |  Interfaces
 #  COMPLETE VERSION  (run this at the start of Part 2)
 #
 #  Arrow keys to move.  Grab the gold coins, dodge the lava,
@@ -73,7 +73,7 @@ class Lava(Tile):
     def on_touch(self, player):
         player.lives = player.lives - 1
         player.respawn()
-        return "🔥 Ouch! Back to your checkpoint"
+        return "Ouch! Back to your checkpoint"
 
 
 # ── Step 4: Coin ──────────────────────────────────────────
@@ -92,7 +92,7 @@ class Coin(Tile):
             return ""
         self.taken = True
         player.coins = player.coins + 1
-        return "🪙 +1 coin!"
+        return "+1 coin!"
 
 
 # ── Step 5: Checkpoint & Exit ─────────────────────────────
@@ -101,7 +101,7 @@ class Checkpoint(Tile):
 
     def on_touch(self, player):
         player.spawn = (player.row, player.col)
-        return "🚩 Checkpoint saved!"
+        return "Checkpoint saved!"
 
 
 class Exit(Tile):
@@ -109,7 +109,7 @@ class Exit(Tile):
 
     def on_touch(self, player):
         player.escaped = True
-        return "🏆 You escaped!"
+        return "You escaped!"
 
 
 # ── Step 6: Build the map ─────────────────────────────────
@@ -156,12 +156,12 @@ on_draw()
 # ── Step 9: show_status() ─────────────────────────────────
 def show_status(message):
     if hero.escaped:
-        text = f"🏆 YOU ESCAPED!  Coins: {hero.coins}"
+        text = f"YOU ESCAPED!  Coins: {hero.coins}"
     elif hero.lives == 0:
-        text = "💀 GAME OVER"
+        text = "GAME OVER"
     else:
-        hearts = "❤️" * hero.lives
-        text = f"🪙 {hero.coins}   {hearts}   {message}"
+        hearts = "♥" * hero.lives
+        text = f"Coins: {hero.coins}   {hearts}   {message}"
     status.config(text=text)
 
 show_status("Use the arrow keys!")

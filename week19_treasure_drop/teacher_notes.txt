@@ -1,8 +1,8 @@
 
 ═══════════════════════════════════════════════════════════
-  💰  WEEK 19 — MAKING A REAL GAME WITH PYTHON ARCADE
+  WEEK 19 — MAKING A REAL GAME WITH PYTHON ARCADE
   TEACHER NOTES  |  Level 2 Python  |  Treasure Drop
-  ⚠️  For instructor use only
+  For instructor use only
 ═══════════════════════════════════════════════════════════
 
 
@@ -11,15 +11,15 @@
   Week 18 installed Arcade and drew shapes.  This week we use
   Arcade's Sprite class to make a real game:
 
-    🖼️  SPRITES        arcade.Sprite · ":resources:" pictures ·
+    SPRITES        arcade.Sprite · ":resources:" pictures ·
                        scale · center_x / center_y · change_x
-    📋  SPRITELISTS    append · draw all at once · remove
-    ⏱️  on_update      about 60 times a second
-    ⌨️  KEYS           press sets the speed, release sets it to 0
-    💥  COLLISIONS     check_for_collision_with_list
-    🤝  INTERFACE      FallingThing(arcade.Sprite, ABC) with an
+    SPRITELISTS    append · draw all at once · remove
+    on_update      about 60 times a second
+    KEYS           press sets the speed, release sets it to 0
+    COLLISIONS     check_for_collision_with_list
+    INTERFACE      FallingThing(arcade.Sprite, ABC) with an
                        abstract on_catch(game)  (Week 17 again)
-    🔤  TEXT           arcade.Text objects for the score
+    TEXT           arcade.Text objects for the score
 
   Deck:  week19-arcade-treasure-drop.pptx  (34 slides, speaker
          notes on every slide, answer key on the last slide)
@@ -110,7 +110,7 @@
   heading for every step.  The last two lines (window = … and
   arcade.run()) have a # in front — students remove it in Step 1.
 
-  Each step ADDS code; the orange ➕ comment says where.
+  Each step ADDS code; the orange "Add this …" comment says where.
 
   Close the game window before pressing F5 again.  Steps 6–7 have
   Shell tests — close the window first.  After Step 9, the
@@ -182,5 +182,5 @@
 
 
 ═══════════════════════════════════════════════════════════
-  Good luck!  💰
+  Good luck!
 ═══════════════════════════════════════════════════════════

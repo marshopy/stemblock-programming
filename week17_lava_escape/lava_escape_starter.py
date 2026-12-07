@@ -1,5 +1,5 @@
 # ═══════════════════════════════════════════════════════════
-#  🌋  LAVA ESCAPE  —  Week 17  |  Level 2 Python  |  Interfaces
+#  LAVA ESCAPE  —  Week 17  |  Level 2 Python  |  Interfaces
 #  STUDENT FILE  —  type the code for each step from the slides
 #
 #  The big idea: every tile is a different class, but they ALL
